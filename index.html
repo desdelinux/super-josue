@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Super Josué - El Héroe Venezolano</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Pantalla de carga -->
+    <div id="loader" class="loader">
+        <div class="loader-content">
+            <div class="energy-ball"></div>
+            <h2>Cargando...</h2>
+        </div>
+    </div>
+
+    <!-- Navegación -->
+    <nav id="navbar">
+        <div class="nav-logo">SUPER JOSUÉ</div>
+        <ul class="nav-links">
+            <li><a href="#hero">Inicio</a></li>
+            <li><a href="#timeline">Historia</a></li>
+            <li><a href="#poderes">Poderes</a></li>
+            <li><a href="#juego">Jugar</a></li>
+            <li><a href="#galeria">Galería</a></li>
+        </ul>
+        <button class="nav-toggle" aria-label="Menú">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+    </nav>
+
+    <!-- Hero Section - Landing Page -->
+    <section id="hero" class="hero-section">
+        <div class="particles" id="particles"></div>
+        <div class="hero-content">
+            <div class="hero-badge">VENEZUELA</div>
+            <h1 class="hero-title">
+                <span class="title-super">SUPER</span>
+                <span class="title-josue">JOSUÉ</span>
+            </h1>
+            <p class="hero-subtitle">El Héroe del Fútbol</p>
+            <div class="hero-image-container">
+                <img src="assets/images/hero/super-josue-main.png" alt="Super Josué" class="hero-image">
+                <div class="hero-glow"></div>
+            </div>
+            <a href="#timeline" class="btn-primary">
+                <span>Conoce la Historia</span>
+                <svg viewBox="0 0 24 24" width="24" height="24">
+                    <path fill="currentColor" d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/>
+                </svg>
+            </a>
+        </div>
+        <div class="scroll-indicator">
+            <div class="mouse"></div>
+            <span>Scroll</span>
+        </div>
+    </section>
+
+    <!-- Timeline Section -->
+    <section id="timeline" class="timeline-section">
+        <div class="section-header">
+            <h2 class="section-title">La Historia del Héroe</h2>
+            <p class="section-subtitle">El camino de Josué hacia convertirse en superhéroe</p>
+        </div>
+
+        <div class="timeline-container">
+            <!-- 2016 - El Origen -->
+            <div class="timeline-item" data-year="2016">
+                <div class="timeline-marker">
+                    <span class="year">2016</span>
+                </div>
+                <div class="timeline-content">
+                    <div class="timeline-card origin">
+                        <div class="card-icon">&#11088;</div>
+                        <h3>El Origen del Héroe</h3>
+                        <p class="date">16 de Noviembre</p>
+                        <p>En Venezuela nace Josué, un niño destinado a convertirse en el superhéroe más grande del fútbol. Desde su primer día, una energía especial brillaba en sus ojos.</p>
+                        <div class="card-decoration"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2019 - Los Primeros Pasos -->
+            <div class="timeline-item" data-year="2019">
+                <div class="timeline-marker">
+                    <span class="year">2019</span>
+                </div>
+                <div class="timeline-content">
+                    <div class="timeline-card school">
+                        <img src="assets/images/photos/489952172_1142222227916391_3919280485307747152_n.jpg" alt="Josué en la escuela" class="timeline-photo">
+                        <h3>Los Primeros Pasos</h3>
+                        <p>Josué comienza su entrenamiento secreto. En la escuela, sus maestros notan algo especial: una determinación inquebrantable y una velocidad fuera de lo común.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2022 - El Despertar -->
+            <div class="timeline-item" data-year="2022">
+                <div class="timeline-marker">
+                    <span class="year">2022</span>
+                </div>
+                <div class="timeline-content">
+                    <div class="timeline-card awakening">
+                        <img src="assets/images/photos/488552135_1134201662051781_9222554933609779693_n.jpg" alt="Josué descubre sus poderes" class="timeline-photo">
+                        <h3>El Despertar</h3>
+                        <p>Josué descubre su pasión por el anime y el fútbol. Los poderes de los héroes que admira comienzan a manifestarse en él. Su velocidad aumenta, sus tiros se vuelven imparables.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2024 - La Familia -->
+            <div class="timeline-item" data-year="2024">
+                <div class="timeline-marker">
+                    <span class="year">2024</span>
+                </div>
+                <div class="timeline-content">
+                    <div class="timeline-card family">
+                        <img src="assets/images/photos/601856316_1359083922896886_5595968601880857165_n.jpg" alt="Josué con su familia" class="timeline-photo">
+                        <h3>La Familia del Héroe</h3>
+                        <p>Todo superhéroe necesita apoyo. La familia de Josué es su fuente de poder más importante. Juntos celebran cada victoria y superan cada desafío.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2025 - Super Josué Emerge -->
+            <div class="timeline-item" data-year="2025">
+                <div class="timeline-marker">
+                    <span class="year">2025</span>
+                </div>
+                <div class="timeline-content">
+                    <div class="timeline-card transformation">
+                        <img src="assets/images/hero/super-josue-transform.png" alt="Super Josué Transformación" class="timeline-photo hero-photo">
+                        <h3>Super Josué Emerge</h3>
+                        <p>Con 9 años de edad, Josué completa su transformación. ¡Super Josué ha nacido! Con sus poderes de super velocidad, tiro de fuego y transformación, está listo para proteger el mundo.</p>
+                        <div class="power-badge">¡PODER MÁXIMO!</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Poderes Section -->
+    <section id="poderes" class="poderes-section">
+        <div class="section-header">
+            <h2 class="section-title">Poderes de Super Josué</h2>
+            <p class="section-subtitle">Habilidades extraordinarias que lo hacen invencible</p>
+        </div>
+
+        <div class="poderes-grid">
+            <!-- Super Velocidad -->
+            <div class="poder-card" data-poder="velocidad">
+                <div class="poder-icon velocidad-icon">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M13.5 5.5c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zM9.8 8.9L7 23h2.1l1.8-8 2.1 2v6h2v-7.5l-2.1-2 .6-3C14.8 12 16.8 13 19 13v-2c-1.9 0-3.5-1-4.3-2.4l-1-1.6c-.4-.6-1-1-1.7-1-.3 0-.5.1-.8.1L6 8.3V13h2V9.6l1.8-.7"/>
+                    </svg>
+                </div>
+                <h3>Super Velocidad</h3>
+                <p>Corre tan rápido que parece teletransportarse. En la cancha, ningún defensor puede alcanzarlo.</p>
+                <div class="poder-effect velocidad-lines"></div>
+            </div>
+
+            <!-- Tiro de Fuego -->
+            <div class="poder-card" data-poder="fuego">
+                <div class="poder-icon fuego-icon">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z"/>
+                        <circle cx="12" cy="12" r="5"/>
+                    </svg>
+                </div>
+                <h3>Tiro de Fuego</h3>
+                <p>Sus disparos al arco generan llamas intensas. ¡Ningún portero puede detener un balón en llamas!</p>
+                <div class="poder-effect fuego-flames"></div>
+            </div>
+
+            <!-- Transformación -->
+            <div class="poder-card" data-poder="transformacion">
+                <div class="poder-icon transformacion-icon">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                    </svg>
+                </div>
+                <h3>Transformación</h3>
+                <p>Como los héroes del anime, puede transformarse para aumentar su poder al máximo nivel.</p>
+                <div class="poder-effect transformacion-aura"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Juego Section -->
+    <section id="juego" class="juego-section">
+        <div class="section-header">
+            <h2 class="section-title">¡Penales de Super Josué!</h2>
+            <p class="section-subtitle">Derrota a los villanos con tus tiros de fuego</p>
+        </div>
+
+        <div class="game-container">
+            <div class="game-info">
+                <div class="game-stats">
+                    <div class="stat">
+                        <span class="stat-label">Nivel</span>
+                        <span class="stat-value" id="nivel">1</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-label">Goles</span>
+                        <span class="stat-value" id="goles">0</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-label">Vidas</span>
+                        <span class="stat-value" id="vidas">3</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="game-arena">
+                <canvas id="gameCanvas" width="800" height="500"></canvas>
+                <div class="game-overlay" id="gameOverlay">
+                    <div class="overlay-content">
+                        <h3 id="overlayTitle">¡Penales de Super Josué!</h3>
+                        <p id="overlayText">Haz clic donde quieras patear el balón.<br>¡Derrota a los 3 villanos para ganar!</p>
+                        <button class="btn-primary" id="startGame">
+                            <span>¡JUGAR!</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="villains-preview">
+                <h4>Villanos a Derrotar:</h4>
+                <div class="villains-row">
+                    <div class="villain-mini" data-level="1">
+                        <img src="assets/images/hero/villain-shadow.png" alt="El Portero Sombra">
+                        <span>Nivel 1</span>
+                    </div>
+                    <div class="villain-mini" data-level="2">
+                        <img src="assets/images/hero/villain-mecha.png" alt="Mecha-Keeper 3000">
+                        <span>Nivel 2</span>
+                    </div>
+                    <div class="villain-mini" data-level="3">
+                        <img src="assets/images/hero/villain-lord.png" alt="Lord Derrota">
+                        <span>Nivel 3</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Galería Section -->
+    <section id="galeria" class="galeria-section">
+        <div class="section-header">
+            <h2 class="section-title">Galería de Super Josué</h2>
+            <p class="section-subtitle">Momentos épicos del héroe venezolano</p>
+        </div>
+
+        <div class="galeria-grid">
+            <div class="galeria-item hero-item">
+                <img src="assets/images/hero/super-josue-main.png" alt="Super Josué">
+                <div class="galeria-overlay">
+                    <span>Super Josué</span>
+                </div>
+            </div>
+            <div class="galeria-item">
+                <img src="assets/images/hero/super-josue-transform.png" alt="Transformación">
+                <div class="galeria-overlay">
+                    <span>Transformación</span>
+                </div>
+            </div>
+            <div class="galeria-item">
+                <img src="assets/images/photos/488552135_1134201662051781_9222554933609779693_n.jpg" alt="Josué">
+                <div class="galeria-overlay">
+                    <span>El Héroe Real</span>
+                </div>
+            </div>
+            <div class="galeria-item">
+                <img src="assets/images/photos/489826338_1143262691145678_6615983268989893658_n.jpg" alt="Josué con familia">
+                <div class="galeria-overlay">
+                    <span>Familia</span>
+                </div>
+            </div>
+            <div class="galeria-item">
+                <img src="assets/images/photos/605162343_1359084076230204_3735128284693977195_n.jpg" alt="Navidad">
+                <div class="galeria-overlay">
+                    <span>Navidad 2024</span>
+                </div>
+            </div>
+            <div class="galeria-item villain-item">
+                <img src="assets/images/hero/villain-lord.png" alt="Lord Derrota">
+                <div class="galeria-overlay">
+                    <span>Lord Derrota</span>
+                </div>
+            </div>
+            <div class="galeria-item">
+                <img src="assets/images/photos/489952172_1142222227916391_3919280485307747152_n.jpg" alt="Josué Escolar">
+                <div class="galeria-overlay">
+                    <span>El Estudiante</span>
+                </div>
+            </div>
+            <div class="galeria-item villain-item">
+                <img src="assets/images/hero/villain-mecha.png" alt="Mecha-Keeper">
+                <div class="galeria-overlay">
+                    <span>Mecha-Keeper 3000</span>
+                </div>
+            </div>
+            <div class="galeria-item villain-item">
+                <img src="assets/images/hero/villain-shadow.png" alt="El Portero Sombra">
+                <div class="galeria-overlay">
+                    <span>El Portero Sombra</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Lightbox -->
+        <div class="lightbox" id="lightbox">
+            <button class="lightbox-close">&times;</button>
+            <button class="lightbox-prev">&#10094;</button>
+            <button class="lightbox-next">&#10095;</button>
+            <img src="" alt="" class="lightbox-image" id="lightboxImage">
+            <p class="lightbox-caption" id="lightboxCaption"></p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-logo">
+                <span class="logo-super">SUPER</span>
+                <span class="logo-josue">JOSUÉ</span>
+            </div>
+            <p class="footer-text">
+                Creado con amor para Josué<br>
+                El Héroe Venezolano del Fútbol
+            </p>
+            <div class="footer-stats">
+                <div class="footer-stat">
+                    <span class="stat-number">9</span>
+                    <span class="stat-text">Años</span>
+                </div>
+                <div class="footer-stat">
+                    <span class="stat-number">3</span>
+                    <span class="stat-text">Poderes</span>
+                </div>
+                <div class="footer-stat">
+                    <span class="stat-number">1</span>
+                    <span class="stat-text">Héroe</span>
+                </div>
+            </div>
+            <p class="footer-copyright">Venezuela 2025</p>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script src="js/game.js"></script>
+</body>
+</html>

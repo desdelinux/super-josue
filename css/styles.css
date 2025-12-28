@@ -1,0 +1,1210 @@
+/* ========================================
+   SUPER JOSUÉ - Estilos Principales
+   ======================================== */
+
+/* Variables de colores (Bandera de Venezuela) */
+:root {
+    --amarillo: #FFCC00;
+    --azul: #00247D;
+    --rojo: #CF142B;
+    --amarillo-claro: #FFE066;
+    --azul-claro: #4169E1;
+    --rojo-claro: #FF6B6B;
+    --negro: #1a1a2e;
+    --blanco: #ffffff;
+    --gris: #f0f0f0;
+    --gris-oscuro: #333;
+    --gradiente-hero: linear-gradient(135deg, var(--azul) 0%, var(--negro) 50%, var(--rojo) 100%);
+    --gradiente-fuego: linear-gradient(45deg, var(--amarillo), var(--rojo));
+    --sombra: 0 10px 40px rgba(0,0,0,0.3);
+    --sombra-glow: 0 0 30px rgba(255, 204, 0, 0.5);
+}
+
+/* Reset y base */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Roboto', sans-serif;
+    background: var(--negro);
+    color: var(--blanco);
+    overflow-x: hidden;
+    line-height: 1.6;
+}
+
+/* ========================================
+   LOADER
+   ======================================== */
+.loader {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: var(--negro);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    transition: opacity 0.5s, visibility 0.5s;
+}
+
+.loader.hidden {
+    opacity: 0;
+    visibility: hidden;
+}
+
+.loader-content {
+    text-align: center;
+}
+
+.energy-ball {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: var(--gradiente-fuego);
+    margin: 0 auto 20px;
+    animation: pulse 1s ease-in-out infinite, rotate 2s linear infinite;
+    box-shadow: 0 0 40px var(--amarillo), 0 0 80px var(--rojo);
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+}
+
+@keyframes rotate {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+.loader h2 {
+    font-family: 'Bangers', cursive;
+    font-size: 1.5rem;
+    color: var(--amarillo);
+    letter-spacing: 3px;
+}
+
+/* ========================================
+   NAVEGACIÓN
+   ======================================== */
+#navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 15px 50px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 1000;
+    background: transparent;
+    transition: all 0.3s ease;
+}
+
+#navbar.scrolled {
+    background: rgba(26, 26, 46, 0.95);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 2px 20px rgba(0,0,0,0.3);
+}
+
+.nav-logo {
+    font-family: 'Bangers', cursive;
+    font-size: 1.8rem;
+    background: var(--gradiente-fuego);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    letter-spacing: 2px;
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 30px;
+}
+
+.nav-links a {
+    color: var(--blanco);
+    text-decoration: none;
+    font-weight: 500;
+    position: relative;
+    padding: 5px 0;
+    transition: color 0.3s;
+}
+
+.nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: var(--amarillo);
+    transition: width 0.3s;
+}
+
+.nav-links a:hover {
+    color: var(--amarillo);
+}
+
+.nav-links a:hover::after {
+    width: 100%;
+}
+
+.nav-toggle {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 5px;
+}
+
+.nav-toggle span {
+    width: 25px;
+    height: 3px;
+    background: var(--blanco);
+    transition: all 0.3s;
+}
+
+/* ========================================
+   HERO SECTION
+   ======================================== */
+.hero-section {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    background: var(--gradiente-hero);
+    overflow: hidden;
+    padding: 100px 20px 50px;
+}
+
+.particles {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+.particle {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    background: var(--amarillo);
+    border-radius: 50%;
+    animation: float 3s ease-in-out infinite;
+    opacity: 0.6;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0) rotate(0deg); opacity: 0.6; }
+    50% { transform: translateY(-100px) rotate(180deg); opacity: 1; }
+}
+
+.hero-content {
+    text-align: center;
+    z-index: 10;
+    max-width: 800px;
+}
+
+.hero-badge {
+    display: inline-block;
+    background: var(--rojo);
+    color: var(--blanco);
+    padding: 8px 25px;
+    border-radius: 50px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    letter-spacing: 3px;
+    margin-bottom: 20px;
+    animation: fadeInDown 1s ease;
+}
+
+.hero-title {
+    font-family: 'Bangers', cursive;
+    font-size: clamp(3rem, 12vw, 8rem);
+    line-height: 1;
+    margin-bottom: 10px;
+    animation: fadeInUp 1s ease 0.3s both;
+}
+
+.title-super {
+    display: block;
+    color: var(--blanco);
+    text-shadow: 3px 3px 0 var(--azul), 6px 6px 0 rgba(0,0,0,0.2);
+}
+
+.title-josue {
+    display: block;
+    background: var(--gradiente-fuego);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    filter: drop-shadow(3px 3px 0 var(--rojo));
+}
+
+.hero-subtitle {
+    font-size: 1.5rem;
+    color: var(--amarillo-claro);
+    margin-bottom: 30px;
+    animation: fadeInUp 1s ease 0.5s both;
+}
+
+.hero-image-container {
+    position: relative;
+    margin: 30px 0;
+    animation: fadeInUp 1s ease 0.7s both;
+}
+
+.hero-image {
+    width: 300px;
+    max-width: 80vw;
+    height: auto;
+    border-radius: 20px;
+    position: relative;
+    z-index: 2;
+    animation: heroFloat 3s ease-in-out infinite;
+}
+
+@keyframes heroFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-20px); }
+}
+
+.hero-glow {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 350px;
+    height: 350px;
+    background: radial-gradient(circle, var(--amarillo) 0%, transparent 70%);
+    opacity: 0.4;
+    animation: glowPulse 2s ease-in-out infinite;
+    z-index: 1;
+}
+
+@keyframes glowPulse {
+    0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.4; }
+    50% { transform: translate(-50%, -50%) scale(1.2); opacity: 0.6; }
+}
+
+.btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--gradiente-fuego);
+    color: var(--negro);
+    padding: 15px 35px;
+    border-radius: 50px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    animation: fadeInUp 1s ease 0.9s both;
+    box-shadow: var(--sombra-glow);
+}
+
+.btn-primary:hover {
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 0 50px rgba(255, 204, 0, 0.7);
+}
+
+.btn-primary svg {
+    transition: transform 0.3s;
+}
+
+.btn-primary:hover svg {
+    transform: translateX(5px);
+}
+
+.scroll-indicator {
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    text-align: center;
+    animation: fadeIn 1s ease 1.5s both;
+}
+
+.mouse {
+    width: 25px;
+    height: 40px;
+    border: 2px solid var(--blanco);
+    border-radius: 15px;
+    margin: 0 auto 10px;
+    position: relative;
+}
+
+.mouse::before {
+    content: '';
+    position: absolute;
+    top: 8px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 4px;
+    height: 8px;
+    background: var(--amarillo);
+    border-radius: 2px;
+    animation: scroll 1.5s ease-in-out infinite;
+}
+
+@keyframes scroll {
+    0% { opacity: 1; top: 8px; }
+    100% { opacity: 0; top: 20px; }
+}
+
+.scroll-indicator span {
+    font-size: 0.8rem;
+    color: var(--gris);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+/* Animaciones de entrada */
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInDown {
+    from { opacity: 0; transform: translateY(-30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ========================================
+   SECCIONES GENERALES
+   ======================================== */
+.section-header {
+    text-align: center;
+    margin-bottom: 60px;
+}
+
+.section-title {
+    font-family: 'Bangers', cursive;
+    font-size: clamp(2rem, 6vw, 3.5rem);
+    background: var(--gradiente-fuego);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 15px;
+}
+
+.section-subtitle {
+    color: var(--gris);
+    font-size: 1.1rem;
+}
+
+/* ========================================
+   TIMELINE SECTION
+   ======================================== */
+.timeline-section {
+    padding: 100px 20px;
+    background: linear-gradient(180deg, var(--negro) 0%, #16213e 100%);
+}
+
+.timeline-container {
+    max-width: 900px;
+    margin: 0 auto;
+    position: relative;
+}
+
+.timeline-container::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 4px;
+    height: 100%;
+    background: linear-gradient(to bottom, var(--amarillo), var(--rojo));
+    border-radius: 2px;
+}
+
+.timeline-item {
+    display: flex;
+    justify-content: flex-end;
+    padding: 20px 0;
+    width: 50%;
+    position: relative;
+    opacity: 0;
+    transform: translateX(-50px);
+    transition: all 0.6s ease;
+}
+
+.timeline-item.visible {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.timeline-item:nth-child(even) {
+    align-self: flex-end;
+    justify-content: flex-start;
+    margin-left: 50%;
+    transform: translateX(50px);
+}
+
+.timeline-item:nth-child(even).visible {
+    transform: translateX(0);
+}
+
+.timeline-marker {
+    position: absolute;
+    right: -60px;
+    top: 30px;
+    width: 50px;
+    height: 50px;
+    background: var(--gradiente-fuego);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 0 20px rgba(255, 204, 0, 0.5);
+    z-index: 10;
+}
+
+.timeline-item:nth-child(even) .timeline-marker {
+    left: -60px;
+    right: auto;
+}
+
+.timeline-marker .year {
+    font-family: 'Bangers', cursive;
+    font-size: 0.9rem;
+    color: var(--negro);
+}
+
+.timeline-content {
+    padding-right: 80px;
+    width: 100%;
+}
+
+.timeline-item:nth-child(even) .timeline-content {
+    padding-right: 0;
+    padding-left: 80px;
+}
+
+.timeline-card {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 20px;
+    padding: 25px;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.timeline-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--sombra);
+    border-color: var(--amarillo);
+}
+
+.timeline-card.origin {
+    background: linear-gradient(135deg, rgba(255, 204, 0, 0.1), rgba(207, 20, 43, 0.1));
+}
+
+.timeline-card .card-icon {
+    font-size: 2rem;
+    margin-bottom: 10px;
+}
+
+.timeline-card h3 {
+    font-family: 'Bangers', cursive;
+    font-size: 1.5rem;
+    color: var(--amarillo);
+    margin-bottom: 5px;
+}
+
+.timeline-card .date {
+    color: var(--rojo);
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.timeline-card p {
+    color: var(--gris);
+    line-height: 1.6;
+}
+
+.timeline-photo {
+    width: 100%;
+    height: auto;
+    max-height: 280px;
+    object-fit: contain;
+    border-radius: 10px;
+    margin-bottom: 15px;
+    background: rgba(0, 0, 0, 0.2);
+}
+
+.timeline-photo.hero-photo {
+    object-fit: contain;
+    background: radial-gradient(circle, rgba(255, 204, 0, 0.2), transparent);
+}
+
+.power-badge {
+    display: inline-block;
+    background: var(--gradiente-fuego);
+    color: var(--negro);
+    padding: 5px 15px;
+    border-radius: 20px;
+    font-family: 'Bangers', cursive;
+    font-size: 0.9rem;
+    margin-top: 10px;
+    animation: pulse 1s ease-in-out infinite;
+}
+
+.card-decoration {
+    position: absolute;
+    top: -50px;
+    right: -50px;
+    width: 150px;
+    height: 150px;
+    background: radial-gradient(circle, rgba(255, 204, 0, 0.2), transparent);
+    border-radius: 50%;
+}
+
+/* ========================================
+   PODERES SECTION
+   ======================================== */
+.poderes-section {
+    padding: 100px 20px;
+    background: var(--negro);
+}
+
+.poderes-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.poder-card {
+    background: linear-gradient(145deg, rgba(255,255,255,0.05), rgba(255,255,255,0.02));
+    border-radius: 25px;
+    padding: 40px 30px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    border: 1px solid rgba(255,255,255,0.1);
+    cursor: pointer;
+    transition: all 0.4s ease;
+}
+
+.poder-card:hover {
+    transform: translateY(-10px) scale(1.02);
+    border-color: var(--amarillo);
+    box-shadow: var(--sombra-glow);
+}
+
+.poder-icon {
+    width: 80px;
+    height: 80px;
+    margin: 0 auto 20px;
+    background: var(--gradiente-fuego);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: all 0.4s ease;
+}
+
+.poder-icon svg {
+    width: 40px;
+    height: 40px;
+    fill: var(--negro);
+}
+
+.poder-card:hover .poder-icon {
+    transform: scale(1.1) rotate(10deg);
+    box-shadow: 0 0 30px var(--amarillo);
+}
+
+.poder-card h3 {
+    font-family: 'Bangers', cursive;
+    font-size: 1.5rem;
+    color: var(--amarillo);
+    margin-bottom: 15px;
+}
+
+.poder-card p {
+    color: var(--gris);
+    line-height: 1.6;
+}
+
+/* Efectos de poder */
+.poder-effect {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+.poder-card:hover .poder-effect {
+    opacity: 1;
+}
+
+.velocidad-lines::before,
+.velocidad-lines::after {
+    content: '';
+    position: absolute;
+    width: 100px;
+    height: 3px;
+    background: linear-gradient(to right, transparent, var(--azul-claro), transparent);
+    animation: speedLines 0.5s linear infinite;
+}
+
+.velocidad-lines::before { top: 30%; left: -100px; }
+.velocidad-lines::after { top: 70%; right: -100px; animation-delay: 0.25s; }
+
+@keyframes speedLines {
+    from { transform: translateX(0); }
+    to { transform: translateX(400px); }
+}
+
+.fuego-flames::before {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 150px;
+    height: 100px;
+    background: radial-gradient(ellipse at bottom, var(--rojo) 0%, var(--amarillo) 30%, transparent 70%);
+    filter: blur(10px);
+    animation: flames 0.5s ease-in-out infinite alternate;
+}
+
+@keyframes flames {
+    from { transform: translateX(-50%) scaleY(1); }
+    to { transform: translateX(-50%) scaleY(1.2); }
+}
+
+.transformacion-aura::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 200px;
+    height: 200px;
+    background: radial-gradient(circle, var(--amarillo) 0%, transparent 70%);
+    animation: auraExpand 1s ease-in-out infinite;
+}
+
+@keyframes auraExpand {
+    0% { transform: translate(-50%, -50%) scale(0.5); opacity: 1; }
+    100% { transform: translate(-50%, -50%) scale(1.5); opacity: 0; }
+}
+
+/* ========================================
+   JUEGO SECTION
+   ======================================== */
+.juego-section {
+    padding: 100px 20px;
+    background: linear-gradient(180deg, #16213e 0%, var(--negro) 100%);
+}
+
+.game-container {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.game-info {
+    margin-bottom: 20px;
+}
+
+.game-stats {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    flex-wrap: wrap;
+}
+
+.stat {
+    text-align: center;
+    background: rgba(255,255,255,0.05);
+    padding: 15px 30px;
+    border-radius: 15px;
+    border: 1px solid rgba(255,255,255,0.1);
+}
+
+.stat-label {
+    display: block;
+    font-size: 0.8rem;
+    color: var(--gris);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.stat-value {
+    font-family: 'Bangers', cursive;
+    font-size: 2rem;
+    color: var(--amarillo);
+}
+
+.game-arena {
+    position: relative;
+    background: #0a3d0a;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: var(--sombra);
+    border: 3px solid var(--blanco);
+}
+
+#gameCanvas {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.game-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.85);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: opacity 0.5s;
+}
+
+.game-overlay.hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.overlay-content {
+    text-align: center;
+    padding: 20px;
+}
+
+.overlay-content h3 {
+    font-family: 'Bangers', cursive;
+    font-size: 2rem;
+    color: var(--amarillo);
+    margin-bottom: 15px;
+}
+
+.overlay-content p {
+    color: var(--gris);
+    margin-bottom: 25px;
+    line-height: 1.6;
+}
+
+.villains-preview {
+    margin-top: 30px;
+    text-align: center;
+}
+
+.villains-preview h4 {
+    color: var(--blanco);
+    margin-bottom: 15px;
+    font-size: 1.1rem;
+}
+
+.villains-row {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.villain-mini {
+    text-align: center;
+    opacity: 0.6;
+    transition: all 0.3s;
+    cursor: pointer;
+}
+
+.villain-mini:hover,
+.villain-mini.active {
+    opacity: 1;
+    transform: scale(1.1);
+}
+
+.villain-mini.defeated {
+    filter: grayscale(100%);
+    opacity: 0.3;
+}
+
+.villain-mini img {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid var(--gris-oscuro);
+    margin-bottom: 5px;
+}
+
+.villain-mini.active img {
+    border-color: var(--rojo);
+    box-shadow: 0 0 20px var(--rojo);
+}
+
+.villain-mini span {
+    display: block;
+    font-size: 0.8rem;
+    color: var(--gris);
+}
+
+/* ========================================
+   GALERÍA SECTION
+   ======================================== */
+.galeria-section {
+    padding: 100px 20px;
+    background: var(--negro);
+}
+
+.galeria-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+@media (max-width: 900px) {
+    .galeria-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 500px) {
+    .galeria-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.galeria-item {
+    position: relative;
+    border-radius: 15px;
+    overflow: hidden;
+    cursor: pointer;
+    aspect-ratio: 1;
+    transition: all 0.3s ease;
+}
+
+.galeria-item:hover {
+    transform: scale(1.03);
+    z-index: 10;
+}
+
+.galeria-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s;
+}
+
+.galeria-item:hover img {
+    transform: scale(1.1);
+}
+
+.galeria-item.hero-item,
+.galeria-item.villain-item {
+    background: linear-gradient(135deg, var(--azul), var(--negro));
+}
+
+.galeria-item.hero-item img,
+.galeria-item.villain-item img {
+    object-fit: contain;
+    padding: 10px;
+}
+
+.galeria-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 20px;
+    background: linear-gradient(to top, rgba(0,0,0,0.9), transparent);
+    transform: translateY(100%);
+    transition: transform 0.3s;
+}
+
+.galeria-item:hover .galeria-overlay {
+    transform: translateY(0);
+}
+
+.galeria-overlay span {
+    font-family: 'Bangers', cursive;
+    font-size: 1.2rem;
+    color: var(--amarillo);
+}
+
+/* Lightbox */
+.lightbox {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.95);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s;
+}
+
+.lightbox.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.lightbox-image {
+    max-width: 90%;
+    max-height: 80vh;
+    border-radius: 10px;
+    box-shadow: 0 0 50px rgba(255, 204, 0, 0.3);
+}
+
+.lightbox-close {
+    position: absolute;
+    top: 20px;
+    right: 30px;
+    font-size: 3rem;
+    color: var(--blanco);
+    background: none;
+    border: none;
+    cursor: pointer;
+    transition: color 0.3s;
+}
+
+.lightbox-close:hover {
+    color: var(--amarillo);
+}
+
+.lightbox-prev,
+.lightbox-next {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 2rem;
+    color: var(--blanco);
+    background: rgba(255,255,255,0.1);
+    border: none;
+    padding: 20px;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.lightbox-prev { left: 20px; }
+.lightbox-next { right: 20px; }
+
+.lightbox-prev:hover,
+.lightbox-next:hover {
+    background: var(--amarillo);
+    color: var(--negro);
+}
+
+.lightbox-caption {
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: 'Bangers', cursive;
+    font-size: 1.5rem;
+    color: var(--amarillo);
+}
+
+/* ========================================
+   FOOTER
+   ======================================== */
+.footer {
+    background: linear-gradient(180deg, var(--negro), #0a0a15);
+    padding: 60px 20px 30px;
+    text-align: center;
+    border-top: 3px solid var(--amarillo);
+}
+
+.footer-logo {
+    font-family: 'Bangers', cursive;
+    font-size: 2.5rem;
+    margin-bottom: 20px;
+}
+
+.logo-super {
+    color: var(--blanco);
+}
+
+.logo-josue {
+    background: var(--gradiente-fuego);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.footer-text {
+    color: var(--gris);
+    margin-bottom: 30px;
+    line-height: 1.8;
+}
+
+.footer-stats {
+    display: flex;
+    justify-content: center;
+    gap: 50px;
+    margin-bottom: 30px;
+    flex-wrap: wrap;
+}
+
+.footer-stat {
+    text-align: center;
+}
+
+.stat-number {
+    display: block;
+    font-family: 'Bangers', cursive;
+    font-size: 3rem;
+    color: var(--amarillo);
+}
+
+.stat-text {
+    font-size: 0.9rem;
+    color: var(--gris);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.footer-copyright {
+    color: var(--gris-oscuro);
+    font-size: 0.9rem;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255,255,255,0.1);
+}
+
+/* ========================================
+   RESPONSIVE
+   ======================================== */
+@media (max-width: 768px) {
+    #navbar {
+        padding: 15px 20px;
+    }
+
+    .nav-links {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        width: 70%;
+        height: 100vh;
+        background: var(--negro);
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        transition: right 0.3s;
+    }
+
+    .nav-links.active {
+        right: 0;
+    }
+
+    .nav-toggle {
+        display: flex;
+        z-index: 1001;
+    }
+
+    .nav-toggle.active span:nth-child(1) {
+        transform: rotate(45deg) translate(5px, 5px);
+    }
+
+    .nav-toggle.active span:nth-child(2) {
+        opacity: 0;
+    }
+
+    .nav-toggle.active span:nth-child(3) {
+        transform: rotate(-45deg) translate(7px, -6px);
+    }
+
+    .timeline-container::before {
+        left: 20px;
+    }
+
+    .timeline-item,
+    .timeline-item:nth-child(even) {
+        width: 100%;
+        margin-left: 0;
+        justify-content: flex-start;
+        transform: translateX(0);
+    }
+
+    .timeline-marker,
+    .timeline-item:nth-child(even) .timeline-marker {
+        left: -5px;
+        right: auto;
+        width: 40px;
+        height: 40px;
+    }
+
+    .timeline-content,
+    .timeline-item:nth-child(even) .timeline-content {
+        padding-left: 60px;
+        padding-right: 10px;
+    }
+
+    .game-stats {
+        gap: 15px;
+    }
+
+    .stat {
+        padding: 10px 20px;
+    }
+
+    .villains-row {
+        gap: 10px;
+    }
+
+    .villain-mini img {
+        width: 60px;
+        height: 60px;
+    }
+
+    .footer-stats {
+        gap: 30px;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero-image {
+        width: 200px;
+    }
+
+    .poderes-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .galeria-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
