@@ -23,6 +23,8 @@
             <li><a href="#hero">Inicio</a></li>
             <li><a href="#timeline">Historia</a></li>
             <li><a href="#poderes">Poderes</a></li>
+            <li><a href="#aventura">Aventura</a></li>
+            <li><a href="#ar">AR</a></li>
             <li><a href="#juego">Jugar</a></li>
             <li><a href="#galeria">Galería</a></li>
         </ul>
@@ -190,6 +192,67 @@
         </div>
     </section>
 
+    <!-- Aventura Section -->
+    <section id="aventura" class="aventura-section">
+        <div class="section-header">
+            <h2 class="section-title">Modo Aventura</h2>
+            <p class="section-subtitle">Vive una historia interactiva como Super Josué</p>
+        </div>
+        <div id="story-container" class="story-container">
+            <!-- El contenido se genera dinámicamente -->
+        </div>
+    </section>
+
+    <!-- AR Section -->
+    <section id="ar" class="ar-section">
+        <div class="section-header">
+            <h2 class="section-title">Modo AR</h2>
+            <p class="section-subtitle">¡Tómate una foto con Super Josué!</p>
+        </div>
+        <div class="ar-intro">
+            <div class="ar-preview">
+                <img src="assets/images/hero/super-josue-main.png" alt="Super Josué" class="ar-hero-preview">
+                <div class="ar-phone-frame"></div>
+            </div>
+            <div class="ar-info">
+                <p>Usa tu cámara para tomar fotos con Super Josué en el mundo real.</p>
+                <ul>
+                    <li>Toca la pantalla para mover al héroe</li>
+                    <li>Usa el slider para cambiar el tamaño</li>
+                    <li>Elige diferentes poses</li>
+                    <li>¡Captura y comparte!</li>
+                </ul>
+                <button id="start-ar" class="btn-primary btn-ar">
+                    <span>¡Activar Cámara AR!</span>
+                    <svg viewBox="0 0 24 24" width="24" height="24">
+                        <path fill="currentColor" d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+        <div id="ar-container" class="ar-container">
+            <div class="ar-view"></div>
+            <div class="ar-controls">
+                <div class="ar-characters">
+                    <button class="ar-character active" data-src="assets/images/hero/super-josue-main.png">
+                        <img src="assets/images/hero/super-josue-main.png" alt="Super Josué">
+                    </button>
+                    <button class="ar-character" data-src="assets/images/hero/super-josue-transform.png">
+                        <img src="assets/images/hero/super-josue-transform.png" alt="Transformación">
+                    </button>
+                </div>
+                <div class="ar-size-control">
+                    <span>Tamaño:</span>
+                    <input type="range" class="ar-size-slider" min="30" max="150" value="100">
+                </div>
+                <div class="ar-buttons">
+                    <button class="ar-capture">📸 Capturar</button>
+                    <button class="ar-close">✕ Cerrar</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
     <!-- Juego Section -->
     <section id="juego" class="juego-section">
         <div class="section-header">
@@ -353,5 +416,9 @@
 
     <script src="js/main.js"></script>
     <script src="js/game.js"></script>
+    <script src="js/sounds.js"></script>
+    <script src="js/companion.js"></script>
+    <script src="js/story.js"></script>
+    <script src="js/ar.js"></script>
 </body>
 </html>
